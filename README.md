@@ -75,25 +75,6 @@ modpack-converter --input ./pack.zip --target-loader neoforge --target-mc-versio
 - Some mods do not exist on the target loader/version and will be listed under `failed`.
 - Some entries are intentionally skipped (for example, unsupported manifest-only entries with no resolvable metadata) and will be listed under `excluded`.
 
-## Share With Friends (Standalone App)
+## Releases
 
-You can build a standalone executable and zip it for easy sharing (no Python setup required on target machine):
-
-```bash
-cd /home/mika/Documents/ModpackConverter
-source .venv/bin/activate
-python -m pip install pyinstaller
-python scripts/build_release.py
-```
-
-Build output:
-
-- `release/modpack-converter-web-<os>-<arch>/`
-- `release/modpack-converter-web-<os>-<arch>.zip`
-
-Send the zip to your friends. They run the included executable (or `start-webui` script), and it opens the web UI in a browser.
-
-Important:
-
-- Build separately per OS/architecture (for example Linux x64, Windows x64).
-- If standalone binary prerequisites are missing (for example Linux `binutils`/`objdump`), the script automatically creates a portable source bundle zip with `start-webui.sh` / `start-webui.bat`.
+Prebuilt app bundles are published in GitHub Releases for this project.
