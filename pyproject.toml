@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modpack-converter"
+version = "0.1.0"
+description = "Convert Minecraft modpack mods between loaders and Minecraft versions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+build = [
+  "pyinstaller>=6.0.0",
+]
+
+[project.scripts]
+modpack-converter = "modpack_converter.cli:main"
+modpack-converter-gui = "modpack_converter.gui:main"
+modpack-converter-web = "modpack_converter.webui:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
